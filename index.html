@@ -1,0 +1,103 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bricks by Dr. Jess | Custom LEGO Creations</title>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root { --yellow: #FFD700; --red: #E3000B; --navy: #1B2A4A; --white: #ffffff; --transition: all 0.3s ease; }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; background: #f8f9fa; color: #333; overflow-x: hidden; }
+        
+        /* --- Loading Logic --- */
+        #loader {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: var(--navy); display: flex; flex-direction: column;
+            justify-content: center; align-items: center; z-index: 9999;
+            transition: opacity 0.5s ease, visibility 0.5s;
+        }
+        .brick-spinner {
+            width: 60px; height: 30px; background: var(--yellow);
+            border-radius: 4px; position: relative; animation: bounce 0.6s infinite alternate;
+        }
+        .brick-spinner::before, .brick-spinner::after {
+            content: ''; position: absolute; top: -8px; width: 15px; height: 8px; 
+            background: var(--yellow); border-radius: 2px 2px 0 0;
+        }
+        .brick-spinner::before { left: 10px; } .brick-spinner::after { right: 10px; }
+        @keyframes bounce { from { transform: translateY(0); } to { transform: translateY(-20px); } }
+
+        /* --- UI Components --- */
+        .container { max-width: 1200px; margin: 0 auto; padding: 0 2rem; }
+        .hero { 
+            height: 100vh; display: flex; align-items: center; justify-content: center; text-align: center; 
+            background: linear-gradient(rgba(27, 42, 74, 0.8), rgba(27, 42, 74, 0.8)), url('https://images.unsplash.com/photo-1585366119957-e9730b6d0f60?auto=format&fit=crop&w=1920&q=80'); 
+            background-size: cover; color: white; 
+        }
+        .hero h1 { font-size: 4rem; margin-bottom: 0.5rem; text-shadow: 3px 3px var(--red); }
+        .btn { display: inline-block; padding: 1rem 2.2rem; border-radius: 50px; font-weight: 700; text-transform: uppercase; text-decoration: none; transition: var(--transition); }
+        .btn-whatsapp { background: #25D366; color: white; margin-bottom: 2rem; }
+        .btn-primary { background: var(--yellow); color: var(--navy); margin: 10px; }
+        .btn-outline { border: 2px solid white; color: white; margin: 10px; }
+        .btn-outline:hover { background: white; color: var(--navy); }
+
+        .steps-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: 2rem; padding: 5rem 0; }
+        .step-card { background: white; padding: 3rem 2rem; border-radius: 20px; text-align: center; box-shadow: 0 10px 30px rgba(0,0,0,0.05); }
+        .step-icon { font-size: 3rem; color: var(--red); margin-bottom: 1rem; }
+
+        footer { background: var(--navy); color: white; text-align: center; padding: 5rem 0; }
+        .insta-link { font-size: 3rem; color: var(--yellow); transition: var(--transition); }
+        .insta-link:hover { transform: scale(1.2) rotate(10deg); color: white; }
+    </style>
+</head>
+<body>
+    <div id="loader"><div class="brick-spinner"></div></div>
+
+    <section class="hero">
+        <div class="container">
+            <a href="https://wa.me/YOUR_PHONE" class="btn btn-whatsapp"><i class="fa-brands fa-whatsapp"></i> Chat on WhatsApp</a>
+            <h1>Bricks by Dr. Jess</h1>
+            <p>YOUR WORLD, ONE BRICK AT A TIME.</p>
+            <div style="margin-top:20px;">
+                <a href="#how" class="btn btn-primary">How It Works</a>
+                <a href="portfolio.html" class="btn btn-outline">View Portfolio</a>
+            </div>
+        </div>
+    </section>
+
+    <section class="container" id="how">
+        <div class="steps-grid">
+            <div class="step-card">
+                <i class="fa-solid fa-paper-plane step-icon"></i>
+                <h3>1. Message Us</h3>
+                <p>Send photos and dimensions via WhatsApp.</p>
+            </div>
+            <div class="step-card">
+                <i class="fa-solid fa-drafting-table step-icon"></i>
+                <h3>2. Get Quote</h3>
+                <p>We design the blueprint and send a price.</p>
+            </div>
+            <div class="step-card">
+                <i class="fa-solid fa-box step-icon"></i>
+                <h3>3. Receive Set</h3>
+                <p>We build and ship your custom masterpiece.</p>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <h2>Follow Our Builds</h2>
+        <a href="https://instagram.com/YOUR_HANDLE" class="insta-link"><i class="fa-brands fa-instagram"></i></a>
+        <p style="margin-top: 2rem; opacity: 0.5;">&copy; 2026 Bricks by Dr. Jess</p>
+    </footer>
+
+    <script>
+        window.addEventListener('load', () => {
+            document.getElementById('loader').style.opacity = '0';
+            setTimeout(() => { document.getElementById('loader').style.visibility = 'hidden'; }, 500);
+        });
+    </script>
+</body>
+</html>
